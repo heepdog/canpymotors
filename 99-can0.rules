@@ -1,0 +1,20 @@
+# bash can2.0
+# sudo ip link set can0 type can bitrate 1000000
+# sudo ip link set can0 up
+# ip -details link show can0
+
+
+
+
+ACTION=="add", SUBSYSTEM=="net", KERNEL=="can0", RUN+="/sbin/ip link set can0 type can bitrate 1000000", RUN+="/sbin/ip link set can0 up"
+
+#can 2.0 with longer tx length
+#ACTION=="add", SUBSYSTEM=="net", KERNEL=="can0", RUN+="/sbin/ip link set can0 type can bitrate 1000000", RUN+="/sbin/ip link set can0 txqueuelen 1000", RUN+="/sbin/ip link set can0 up"
+
+# bash canFD mode for CTRE
+# sudo ip link set can0 down
+# sudo ip link set can0 type can bitrate 1000000 dbitrate 5000000 sample-point 0.875 dsample-point 0.75 fd on
+# sudo ip link set can0 txqueuelen 1000
+# sudo ip link set can0 up
+
+
